@@ -51,7 +51,7 @@ workflows:
           set -e
           cd dalong-max
           rm -rf dalong_max_ios
-          unzip -o dalong_max_ios.zip
+          unzip -o dalong_max_ios_dark_fix.zip
           ls -la dalong_max_ios
       - name: Install XcodeGen
         script: |
