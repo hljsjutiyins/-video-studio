@@ -1,0 +1,84 @@
+workflows:
+  ios-unsigned-ipa:
+    name: iOS Unsigned IPA
+    max_build_duration: 60
+    environment:
+      xcode: latest
+    scripts:
+      - name: Unzip iOS source
+        script: |
+          set -e
+          rm -rf src
+          unzip -o video_studio_ios.zip -d src
+          ls -la src
+      - name: Install XcodeGen
+        script: |
+          set -e
+          if ! command -v xcodegen >/dev/null 2>&1; then
+            brew install xcodegen
+          fi
+          xcodegen --version
+      - name: Generate Xcode project
+        script: |
+          set -e
+          cd src
+          xcodegen generate
+          ls -la
+      - name: Build unsigned app
+        script: |
+          set -e
+          cd src
+          xcodebuild -project VideoStudio.xcodeproj -scheme VideoStudio -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+      - name: Package unsigned IPA
+        script: |
+          set -e
+          cd src
+          rm -rf Payload VideoStudio-unsigned.ipa
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/VideoStudio.app Payload/
+          zip -r VideoStudio-unsigned.ipa Payload
+          ls -lh VideoStudio-unsigned.ipa
+    artifacts:
+      - src/VideoStudio-unsigned.ipa
+  dalongmax-unsigned-ipa:
+    name: DalongMax Unsigned IPA
+    max_build_duration: 60
+    environment:
+      xcode: latest
+    scripts:
+      - name: Unzip DalongMax iOS source
+        script: |
+          set -e
+          cd dalong-max
+          rm -rf dalong_max_ios
+          unzip -o dalong_max_ios.zip
+          ls -la dalong_max_ios
+      - name: Install XcodeGen
+        script: |
+          set -e
+          if ! command -v xcodegen >/dev/null 2>&1; then
+            brew install xcodegen
+          fi
+          xcodegen --version
+      - name: Generate Xcode project
+        script: |
+          set -e
+          cd dalong-max/dalong_max_ios
+          xcodegen generate
+          ls -la
+      - name: Build unsigned app
+        script: |
+          set -e
+          cd dalong-max/dalong_max_ios
+          xcodebuild -project DalongMax.xcodeproj -scheme DalongMax -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+      - name: Package unsigned IPA
+        script: |
+          set -e
+          cd dalong-max/dalong_max_ios
+          rm -rf Payload DalongMax-unsigned.ipa
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/DalongMax.app Payload/
+          zip -r DalongMax-unsigned.ipa Payload
+          ls -lh DalongMax-unsigned.ipa
+    artifacts:
+      - dalong-max/dalong_max_ios/DalongMax-unsigned.ipa
