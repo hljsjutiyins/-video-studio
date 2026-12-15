@@ -9,7 +9,7 @@ workflows:
         script: |
           set -e
           rm -rf src
-          unzip -o video_studio_ios_white_v4.zip -d src
+          unzip -o video_studio_ios_white_v5.zip -d src
           ls -la src
       - name: Install XcodeGen
         script: |
