@@ -9,7 +9,7 @@ workflows:
         script: |
           set -e
           rm -rf src
-          unzip -o video_studio_ios.zip -d src
+          unzip -o video_studio_ios_white.zip -d src
           ls -la src
       - name: Install XcodeGen
         script: |
@@ -51,7 +51,7 @@ workflows:
           set -e
           cd dalong-max
           rm -rf dalong_max_ios
-          unzip -o dalong_max_ios_dark_fix_v2.zip
+          unzip -o dalong_max_ios_white_v3.zip
           ls -la dalong_max_ios
       - name: Install XcodeGen
         script: |
