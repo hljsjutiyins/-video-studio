@@ -41,18 +41,18 @@ workflows:
     artifacts:
       - src/VideoStudio-unsigned.ipa
   dalongmax-unsigned-ipa:
-    name: DesktopBrowser Unsigned IPA
+    name: DalongMax Unsigned IPA
     max_build_duration: 60
     environment:
       xcode: latest
     scripts:
-      - name: Unzip DesktopBrowser iOS source
+      - name: Unzip DalongMax iOS source
         script: |
           set -e
           cd dalong-max
-          rm -rf desktop_browser_ios
-          unzip -o desktop_browser_ios_v1.zip
-          ls -la desktop_browser_ios
+          rm -rf dalong_max_web_ios
+          unzip -o dalong_max_web_ios_v57.zip
+          ls -la dalong_max_web_ios
       - name: Install XcodeGen
         script: |
           set -e
@@ -63,22 +63,22 @@ workflows:
       - name: Generate Xcode project
         script: |
           set -e
-          cd dalong-max/desktop_browser_ios
+          cd dalong-max/dalong_max_web_ios
           xcodegen generate
           ls -la
       - name: Build unsigned app
         script: |
           set -e
-          cd dalong-max/desktop_browser_ios
-          xcodebuild -project DesktopBrowser.xcodeproj -scheme DesktopBrowser -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+          cd dalong-max/dalong_max_web_ios
+          xcodebuild -project DalongMaxWeb.xcodeproj -scheme DalongMaxWeb -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
       - name: Package unsigned IPA
         script: |
           set -e
-          cd dalong-max/desktop_browser_ios
-          rm -rf Payload DesktopBrowser-unsigned.ipa
+          cd dalong-max/dalong_max_web_ios
+          rm -rf Payload DalongMaxWeb-unsigned.ipa
           mkdir -p Payload
-          cp -R build/Build/Products/Release-iphoneos/DesktopBrowser.app Payload/
-          zip -r DesktopBrowser-unsigned.ipa Payload
-          ls -lh DesktopBrowser-unsigned.ipa
+          cp -R build/Build/Products/Release-iphoneos/DalongMaxWeb.app Payload/
+          zip -r DalongMaxWeb-unsigned.ipa Payload
+          ls -lh DalongMaxWeb-unsigned.ipa
     artifacts:
-      - dalong-max/desktop_browser_ios/DesktopBrowser-unsigned.ipa
+      - dalong-max/dalong_max_web_ios/DalongMaxWeb-unsigned.ipa
