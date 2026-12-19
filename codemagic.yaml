@@ -51,7 +51,7 @@ workflows:
           set -e
           cd dalong-max
           rm -rf dalong_max_web_ios
-          unzip -o dalong_max_web_ios_v58.zip
+          unzip -o dalong_max_web_ios_v59.zip
           ls -la dalong_max_web_ios
       - name: Install XcodeGen
         script: |
