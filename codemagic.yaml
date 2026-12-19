@@ -82,3 +82,45 @@ workflows:
           ls -lh DalongMaxWeb-unsigned.ipa
     artifacts:
       - dalong-max/dalong_max_web_ios/DalongMaxWeb-unsigned.ipa
+
+  lantransfer:
+    name: LanTransfer Unsigned IPA
+    max_build_duration: 60
+    environment:
+      xcode: latest
+    scripts:
+      - name: Unzip LanTransfer iOS source
+        script: |
+          set -e
+          rm -rf lan-transfer-ios
+          unzip -o "局域网传文件-iOS源码.zip"
+          ls -la lan-transfer-ios
+      - name: Install XcodeGen
+        script: |
+          set -e
+          if ! command -v xcodegen >/dev/null 2>&1; then
+            brew install xcodegen
+          fi
+          xcodegen --version
+      - name: Generate Xcode project
+        script: |
+          set -e
+          cd lan-transfer-ios
+          xcodegen generate
+          ls -la
+      - name: Build unsigned app
+        script: |
+          set -e
+          cd lan-transfer-ios
+          xcodebuild -project LanTransfer.xcodeproj -scheme LanTransfer -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+      - name: Package unsigned IPA
+        script: |
+          set -e
+          cd lan-transfer-ios
+          rm -rf Payload "../局域网传文件-未签名.ipa"
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/LanTransfer.app Payload/
+          zip -r "../局域网传文件-未签名.ipa" Payload
+          ls -lh "../局域网传文件-未签名.ipa"
+    artifacts:
+      - "局域网传文件-未签名.ipa"
